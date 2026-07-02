@@ -552,6 +552,7 @@
           </div>
           <input type="text" id="api-model-input" class="setting-input" placeholder="手动输入或从上方选择">
         </div>
+        <button class="fetch-btn" onclick="testAPI()" style="background: #4a6b4e; margin-bottom: 10px;">⚡ 测试连接</button>
         <button class="save-btn" onclick="saveSettings()">保存 API 配置</button>
       </div>
 
@@ -734,7 +735,7 @@ document.addEventListener('DOMContentLoaded', () => {
     layer.addEventListener('click', handleInteractClick);
 });
 
-// --- 核心 API 调用封装 ---
+// --- 核心 API 调用封装 (带智能诊断) ---
 async function callAPI(messagesArray, temperature = 0.7) {
     const apiKey = localStorage.getItem('aoyin_api_key');
     let apiUrl = localStorage.getItem('aoyin_api_url');
@@ -857,7 +858,7 @@ function initCards() {
         if(card.isLocked) {
             div.innerHTML = `<div style="width:100%; height:100%; background: #333;"></div><div class="card-name">${card.name}</div>`;
         } else {
-            div.innerHTML = `<video src="${card.video}#t=0.1" class="card-thumb" muted playsinline preload="metadata"></video><div class="card-name">${card.name}</div>`;
+            div.innerHTML = `<video src="${card.video}" class="card-thumb" autoplay loop muted playsinline></video><div class="card-name">${card.name}</div>`;
         }
         
         div.onclick = () => { 
@@ -1025,6 +1026,25 @@ function saveSettings() {
     alert('API 配置已保存！');
 }
 
+async function testAPI() {
+    const btn = document.querySelector('.fetch-btn[onclick="testAPI()"]');
+    const originalText = btn.innerText;
+    btn.innerText = '测试中...';
+    
+    try {
+        const reply = await callAPI([{role: 'user', content: '回复我：连接成功'}], 0.1);
+        alert('✅ 测试成功！API 连接正常。\nAI 回复: ' + reply);
+    } catch (error) {
+        let msg = error.message;
+        if(msg.includes('Failed to fetch')) {
+            msg = "跨域拦截 (CORS) 或 网络断开。\n\n👉 解决办法：\n1. 如果你用的是 DeepSeek/硅基流动等官方接口，请【关闭】下方的跨域代理。\n2. 如果你用的是私人中转接口，请【开启】跨域代理。";
+        }
+        alert('❌ 测试失败！\n\n原因：' + msg);
+    } finally {
+        btn.innerText = originalText;
+    }
+}
+
 async function fetchModels() {
     const btn = document.getElementById('fetch-models-btn');
     const key = document.getElementById('api-key').value.trim();
@@ -1054,7 +1074,7 @@ async function fetchModels() {
         if(modelIds.length > 0) document.getElementById('api-model-input').value = modelIds[0];
         alert('模型列表拉取成功！');
     } catch (error) {
-        alert('拉取失败！\n原因：' + error.message + '\n\n如果提示 Failed to fetch，请尝试勾选【启用智能跨域代理】。');
+        alert('拉取失败！\n原因：' + error.message + '\n\n💡 提示：\n1. 很多接口不支持拉取模型，请直接在下方【手动输入模型名称】（如 deepseek-chat），不影响聊天！\n2. 如果提示 Failed to fetch，请尝试切换【跨域代理】开关。');
     } finally {
         btn.textContent = '拉取';
     }
