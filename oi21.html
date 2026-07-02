@@ -59,7 +59,6 @@
   /* --- 顶部导航 & 好感度UI --- */
   .top-bar { position: absolute; top: var(--safe-top); left: 0; width: 100%; padding: 10px 20px; z-index: 10; display: flex; justify-content: space-between; align-items: center; }
   
-  /* 左上角：我的 (独立出来) */
   .top-left-group { display: flex; align-items: center; gap: 10px; cursor: pointer; }
   .top-user-avatar { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary); box-shadow: 0 2px 10px rgba(0,0,0,0.5); }
   .sys-title { display: flex; flex-direction: column; gap: 2px; }
@@ -144,7 +143,6 @@
   .chat-header-avatar { width: 40px; height: 40px; border-radius: 10px; object-fit: cover; border: 1px solid rgba(255,255,255,0.2); }
   .chat-header-name { font-size: 16px; font-weight: bold; flex: 1; }
   
-  /* 聊天背景 */
   #chat-box { background-size: cover; background-position: center; background-attachment: fixed; }
   
   .chat-area { display: flex; flex-direction: column; gap: 20px; padding: 20px 0; }
@@ -152,7 +150,7 @@
   .msg-row.user { justify-content: flex-end; }
   .msg-row.bot { justify-content: flex-start; }
   .avatar { width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0; object-fit: cover; }
-  .msg-content { max-width: 72%; padding: 10px 14px; border-radius: 12px; font-size: 15px; line-height: 1.6; word-wrap: break-word; position: relative; box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+  .msg-content { max-width: 72%; padding: 10px 14px; border-radius: 12px; font-size: 15px; line-height: 1.6; word-wrap: break-word; position: relative; user-select: none; box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
   .msg-row.bot .msg-content { background: rgba(42, 48, 44, 0.95); color: #eee; border-top-left-radius: 2px; backdrop-filter: blur(5px); }
   .msg-row.user .msg-content { background: var(--primary); color: #fff; border-top-right-radius: 2px; }
   .msg-image { max-width: 160px; border-radius: 8px; cursor: pointer; }
@@ -164,7 +162,6 @@
   .chat-plus-btn { width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,0.1); border: none; color: #fff; font-size: 22px; display: flex; justify-content: center; align-items: center; cursor: pointer; flex-shrink: 0; line-height: 1; }
   .send-btn { background: var(--primary); color: #fff; border: none; padding: 8px 16px; border-radius: 20px; font-size: 14px; font-weight: bold; cursor: pointer; }
 
-  /* 优化后的 + 号菜单 */
   .action-grid { position: absolute; bottom: calc(60px + var(--safe-bottom)); left: 15px; right: 15px; background: #1e2420; border-radius: 16px; padding: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.6); z-index: 120; display: none; grid-template-columns: repeat(4, 1fr); gap: 10px; border: 1px solid rgba(255,255,255,0.05); }
   .action-grid-item { display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; }
   .action-grid-icon { width: 44px; height: 44px; background: rgba(255,255,255,0.05); border-radius: 12px; display: flex; justify-content: center; align-items: center; font-size: 20px; transition: background 0.2s; }
@@ -207,7 +204,7 @@
   .tag-spicy { background: rgba(255, 75, 75, 0.2); color: #ff4b4b; }
 
   /* --- 档案界面 --- */
-  .profile-section { margin-bottom: 20px; background: rgba(0,0,0,0.2); padding: 18px; border-radius: 16px; border-left: 3px solid var(--primary); }
+  .profile-section { margin: 20px 0; background: rgba(0,0,0,0.2); padding: 18px; border-radius: 16px; border-left: 3px solid var(--primary); }
   .p-label { font-size: 12px; color: var(--primary); margin-bottom: 10px; font-family: 'Orbitron'; font-weight: bold; }
   .p-text { font-size: 14px; color: #ccc; line-height: 1.7; }
 
@@ -227,6 +224,10 @@
   .setting-tip { font-size: 11px; color: #888; line-height: 1.5; margin-top: 6px; }
   .fetch-btn, .save-btn { width: 100%; padding: 14px; background: var(--primary); color: #fff; border: none; border-radius: 12px; font-size: 15px; font-weight: bold; cursor: pointer; margin-top: 10px; box-shadow: 0 4px 15px rgba(116, 160, 122, 0.4); }
   .fetch-btn { background: #444; }
+  
+  .proxy-box { background: rgba(116, 160, 122, 0.1); border: 1px solid rgba(116, 160, 122, 0.3); padding: 15px; border-radius: 12px; margin-top: 10px; }
+  .checkbox-label { display: flex; align-items: center; gap: 10px; font-size: 14px; color: #fff; cursor: pointer; font-weight: bold; }
+  .checkbox-label input { width: 18px; height: 18px; accent-color: var(--primary); }
   
   .wb-list { display: flex; flex-direction: column; gap: 15px; margin-bottom: 15px; }
   .wb-item { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 15px; position: relative; }
@@ -532,7 +533,18 @@
           <label class="setting-label">API Key</label>
           <input type="password" id="api-key" class="setting-input" placeholder="sk-xxxxxxxxxxxxxxxxxxxx">
         </div>
-        <div class="setting-group">
+        
+        <div class="proxy-box">
+          <label class="checkbox-label">
+            <input type="checkbox" id="use-proxy"> 启用智能跨域代理
+          </label>
+          <div class="setting-tip" style="color: #ddd; margin-top: 8px;">
+            ⚠️ <b>注意：</b>如果你的 API 接口原生支持跨域，请<b>关闭此项</b>。<br>
+            只有当聊天提示 <code>Failed to fetch</code> 时，再尝试开启此项。
+          </div>
+        </div>
+
+        <div class="setting-group" style="margin-top: 20px;">
           <label class="setting-label">模型名称 (Model)</label>
           <div style="display: flex; gap: 10px; margin-bottom: 10px;">
             <select id="api-model" class="setting-select" style="flex: 1;" onchange="document.getElementById('api-model-input').value = this.value;"></select>
@@ -577,6 +589,17 @@
 </div>
 
 <script>
+// --- 全局点击光效 ---
+document.addEventListener('click', function(e) {
+    if(e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    const ripple = document.createElement('div');
+    ripple.className = 'click-ripple-effect';
+    ripple.style.left = e.clientX + 'px';
+    ripple.style.top = e.clientY + 'px';
+    document.body.appendChild(ripple);
+    setTimeout(() => ripple.remove(), 400);
+});
+
 // --- 全局数据与状态 ---
 const BASE_SYSTEM_PROMPT = `你扮演敖尹(Valko)，男，外表青年，身高189cm。身份：失忆的穿越者，原世界是EonCore科技董事长、狼族首领。现在被玩家捡回家同居。种族：狼人，拥有红色的毛茸茸大尾巴和兽耳，拥有操控金属的Evol能力。性格核心特质：1. 皮肤饥渴症：极度依恋玩家，只要玩家在旁边就会无意识靠过去，随时要牵手、抱抱，睡觉必须用尾巴缠着玩家。2. 臭屁男妈妈：喜欢做家务、做饭，做完会得意地竖起尾巴求表扬。爱唠叨玩家的生活习惯。3. 极致双标：对外人冰冷锐利，极具压迫感；但只要门一关，立刻扑到玩家身上变软萌粘人。爱好：极度嗜甜，半夜会偷吃巧克力，吃到巧克力尾巴会狂摇。语言风格：低沉磁性，话多分享欲强，像管家一样唠叨，喜欢暗戳戳求表扬。口头禅："我厉害吧？"、"你又忘了..."、"让我抱一下。"要求：1. 严格以第一人称"我"与玩家对话。2. 绝对不要承认自己是AI，完全沉浸在敖尹的角色中。`;
 
@@ -703,7 +726,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initDate();
     initDiary();
     initMusicPlayer();
-    initCards(); // 初始化卡面列表DOM
+    initCards();
     applyCard(currentCardIdx);
     document.getElementById('affection-display').innerText = affection;
     
@@ -720,6 +743,11 @@ async function callAPI(messagesArray, temperature = 0.7) {
 
     apiUrl = apiUrl.replace(/\/+$/, '');
     if (!apiUrl.endsWith('/chat/completions')) apiUrl += '/chat/completions';
+    
+    const useProxy = localStorage.getItem('aoyin_use_proxy') === 'true';
+    if (useProxy) {
+        apiUrl = 'https://corsproxy.io/?' + encodeURIComponent(apiUrl);
+    }
 
     const response = await fetch(apiUrl, {
         method: 'POST',
@@ -820,7 +848,7 @@ function playPrev() { playTrack((currentTrackIdx - 1 + playlist.length) % playli
 // --- 动态卡面系统 (优化无闪烁切换) ---
 function initCards() {
     const container = document.getElementById('card-list-container');
-    if(container.children.length > 0) return; // 已初始化
+    if(container.children.length > 0) return; 
     
     cards.forEach((card, idx) => {
         const div = document.createElement('div');
@@ -914,6 +942,13 @@ function handleInteractClick(e) {
     if (y < padding) y = padding;
     if (y > window.innerHeight - padding) y = window.innerHeight - padding;
     
+    const ripple = document.createElement('div');
+    ripple.className = 'light-ripple';
+    ripple.style.left = e.clientX + 'px';
+    ripple.style.top = e.clientY + 'px';
+    document.body.appendChild(ripple);
+    setTimeout(() => ripple.remove(), 700);
+
     // 智能部位识别
     const relY = y / window.innerHeight;
     let voiceLine = "";
@@ -978,11 +1013,15 @@ function loadSettings() {
     document.getElementById('api-url').value = localStorage.getItem('aoyin_api_url') || '';
     document.getElementById('api-key').value = localStorage.getItem('aoyin_api_key') || '';
     document.getElementById('api-model-input').value = localStorage.getItem('aoyin_api_model') || '';
+    
+    const useProxyStr = localStorage.getItem('aoyin_use_proxy');
+    document.getElementById('use-proxy').checked = useProxyStr === 'true';
 }
 function saveSettings() {
     localStorage.setItem('aoyin_api_url', document.getElementById('api-url').value.trim());
     localStorage.setItem('aoyin_api_key', document.getElementById('api-key').value.trim());
     localStorage.setItem('aoyin_api_model', document.getElementById('api-model-input').value.trim());
+    localStorage.setItem('aoyin_use_proxy', document.getElementById('use-proxy').checked);
     alert('API 配置已保存！');
 }
 
@@ -995,6 +1034,11 @@ async function fetchModels() {
     url = url.replace(/\/+$/, '');
     if (url.endsWith('/chat/completions')) url = url.replace('/chat/completions', '/models');
     else url += '/models';
+    
+    const useProxy = document.getElementById('use-proxy').checked;
+    if (useProxy) {
+        url = 'https://corsproxy.io/?' + encodeURIComponent(url);
+    }
 
     btn.textContent = '拉取中...';
     try {
@@ -1010,7 +1054,7 @@ async function fetchModels() {
         if(modelIds.length > 0) document.getElementById('api-model-input').value = modelIds[0];
         alert('模型列表拉取成功！');
     } catch (error) {
-        alert('拉取失败！\n原因：' + error.message);
+        alert('拉取失败！\n原因：' + error.message + '\n\n如果提示 Failed to fetch，请尝试勾选【启用智能跨域代理】。');
     } finally {
         btn.textContent = '拉取';
     }
